@@ -46,15 +46,31 @@ const SOURCE_LABELS = {
   },
 };
 
+// Date formatters hold native memory the GC does not see: build each one once
+// (per locale and time zone) and reuse it, instead of at every widget render.
+const dateFormatters = new Map();
+
+function dateFormatter(locale, timeZone) {
+  const key = `${locale}|${timeZone ?? ''}`;
+  let formatter = dateFormatters.get(key);
+  if (!formatter) {
+    formatter = new Intl.DateTimeFormat(locale, {
+      dateStyle: 'short',
+      timeStyle: 'short',
+      timeZone,
+    });
+    dateFormatters.set(key, formatter);
+  }
+  return formatter;
+}
+
 function formatDate(iso, language) {
   if (!iso) {
     return { en: 'Never', fr: 'Jamais', de: 'Nie', es: 'Nunca' };
   }
-  return new Intl.DateTimeFormat(LOCALES[language] ?? LOCALES.en, {
-    dateStyle: 'short',
-    timeStyle: 'short',
-    timeZone: process.env.TZ || undefined,
-  }).format(new Date(iso));
+  return dateFormatter(LOCALES[language] ?? LOCALES.en, process.env.TZ || undefined).format(
+    new Date(iso),
+  );
 }
 
 function sourceStatus({ error, readAt }) {
