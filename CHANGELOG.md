@@ -10,6 +10,8 @@ the notes of the version's GitHub Release.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-26
+
 ### Security
 
 - Runtime dependency `ws` updated to 8.23.4 (GHSA-37g9-w4hg-h9qr: memory exhaustion through unbounded automatic pong replies).
@@ -75,7 +77,8 @@ the notes of the version's GitHub Release.
 - The integration can write to `/data`: the image creates the directory owned
   by the `node` user.
 
-[Unreleased]: https://github.com/gboulvin/Gladys-SWDE/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/gboulvin/Gladys-SWDE/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/gboulvin/Gladys-SWDE/compare/v0.3.0...v0.3.1
 [0.3.0]: https://github.com/gboulvin/Gladys-SWDE/compare/v0.2.1...v0.3.0
 [0.2.1]: https://github.com/gboulvin/Gladys-SWDE/compare/v0.2.0...v0.2.1
 [0.2.0]: https://github.com/gboulvin/Gladys-SWDE/releases/tag/v0.2.0
